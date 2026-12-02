@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Basics</title>
+    <style>
+        body {
+            background-color: pink;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: white;
+            text-align: center;
+            font-size: 3em;
+        }
+        .shops {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        .shop-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .shop-item img {
+            width: 240px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .shop-item a {
+            margin-top: 8px;
+            color: #111;
+            font-weight: bold;
+        }
+        hr {
+            border: none;
+            border-top: 2px solid #333;
+            width: 100%;
+            margin: 25px 0;
+        }
+        .footer {
+            text-align: right;
+            font-style: italic;
+            font-family: monospace;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+    <h1>★ Basics &amp; Home ★</h1>
+
+    <div class="shops">
+        <div class="shop-item">
+            <img src="https://www.popticles.com/wp-content/uploads/2024/04/Amazon_The_Most_Valuable_Brands_2023.jpg" alt="Shop 1">
+            <a href="https://www.amazon.com">Visit Shop 1</a>
+        </div>
+        <div class="shop-item">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/EBay_logo.svg/1920px-EBay_logo.svg.png?utm_source=th.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Shop 2">
+            <a href="https://www.ebay.com">Visit Shop 2</a>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="footer">&copy; tjampata 2026</div>
+</body>
+</html>
