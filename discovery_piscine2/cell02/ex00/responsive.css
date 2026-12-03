@@ -1,0 +1,56 @@
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+table.responsive-table {
+    width: 100%;
+    min-height: 100vh;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+table.responsive-table th,
+table.responsive-table td {
+    border: 2px solid #222;
+    padding: 12px;
+    text-align: center;
+    vertical-align: middle;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.col-left {
+    background-color: #b7c979;
+    width: 50%;
+}
+
+.col-right {
+    background-color: #f4b6c2;
+    width: 50%;
+}
+
+table.responsive-table img {
+    max-width: 100%;
+    max-height: 220px;
+    height: auto;
+    object-fit: contain;
+}
+
+@media screen and (max-width: 600px) {
+    table.responsive-table th,
+    table.responsive-table td {
+        padding: 6px;
+        font-size: 13px;
+    }
+
+    table.responsive-table img {
+        max-height: 120px;
+    }
+}
