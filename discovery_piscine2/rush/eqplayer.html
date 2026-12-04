@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>อีคิวปรับเสียง — กราฟอิสระ & 10 แบนด์</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@700&family=Prompt:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>อีคิวปรับเสียง</h1>
+  <div class="stk">20 Hz – 20 kHz</div>
+</header>
+
+<section class="card drop" id="drop">
+  <div class="file">
+    <button class="btn" id="pick">เลือกไฟล์เพลง</button>
+    <div class="name" id="name">ยังไม่ได้เลือกไฟล์<small>หรือลากไฟล์เพลงมาวางที่นี่ (mp3, wav, m4a, ogg, flac)</small></div>
+    <input type="file" id="file" accept="audio/*" hidden>
+  </div>
+  <div class="ctl">
+    <button class="btn play" id="pp" aria-label="เล่น"><svg viewBox="0 0 24 24"><path id="ppi" d="M8 5v14l11-7z"/></svg></button>
+    <span class="t" id="cur">0:00</span>
+    <input type="range" id="seek" min="0" max="1000" value="0" aria-label="ตำแหน่งเพลง">
+    <span class="t" id="dur">0:00</span>
+    <label class="vol">เสียง <input type="range" id="vol" min="0" max="1" step="0.01" value="0.8"></label>
+  </div>
+  <p id="msg" role="status"></p>
+</section>
+
+<section class="card">
+  <div class="mode-bar" role="tablist" aria-label="เลือกรูปแบบอีคิว">
+    <button class="mode-btn" id="tab-free" role="tab" aria-selected="true">กราฟอิสระ (6 จุด)</button>
+    <button class="mode-btn" id="tab-band" role="tab" aria-selected="false">แถบเลื่อนคงที่ (10 แบนด์)</button>
+  </div>
+
+  <!-- โหมด 1: กราฟอิสระ -->
+  <div id="panel-free" role="tabpanel" aria-labelledby="tab-free">
+    <canvas id="cv-free" tabindex="0" aria-label="กราฟอีคิวแบบอิสระ"></canvas>
+    <p class="hint"><b>คลิกหรือลาก</b> บนกราฟเพื่อเลื่อนความถี่และระดับเสียง &nbsp;•&nbsp; <b>ลูกกลิ้งเมาส์</b> = ปรับความกว้าง (Q) &nbsp;•&nbsp; <b>ดับเบิลคลิกจุด</b> = รีเซ็ตเป็น 0 dB</p>
+    <div class="pts" id="pts"><span>เลือกจุด</span></div>
+    <div class="rd">
+      <label>ความถี่ <output id="rf"></output><input type="range" id="fs" min="0" max="1000" step="1"></label>
+      <label>ระดับเสียง <output id="rg"></output><input type="range" id="gs" min="-15" max="15" step="0.1"></label>
+      <label>ความกว้าง (Q ยิ่งน้อยยิ่งกว้าง) <output id="rq"></output><input type="range" id="qs" min="0.3" max="12" step="0.1"></label>
+    </div>
+  </div>
+
+  <!-- โหมด 2: แถบเลื่อนความถี่คงที่ 10 แบนด์ -->
+  <div id="panel-band" class="hidden" role="tabpanel" aria-labelledby="tab-band">
+    <canvas id="cv-band" aria-label="กราฟสเปกตรัมและเส้นโค้งอีคิว 10 แบนด์"></canvas>
+    <div class="eq" id="eq"></div>
+    <p class="hint"><b>เลื่อนแถบแนวตั้ง</b> เพื่อเพิ่ม/ลดระดับเสียงในแต่ละย่านความถี่ &nbsp;•&nbsp; <b>ดับเบิลคลิกที่แถบ</b> = รีเซ็ตเป็น 0</p>
+  </div>
+
+  <div class="pre" id="pre"></div>
+</section>
+</div>
+
+<audio id="au" preload="auto"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>

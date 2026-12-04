@@ -1,0 +1,55 @@
+:root{--bg:#150F33;--panel:#241A57;--line:#3F3189;--txt:#F5F0FF;--mut:#B9ADF2;--yel:#FFCF33;--pink:#FF3D81}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:400 16px/1.5 Prompt,"Noto Sans Thai",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h1{font:700 clamp(26px,4.5vw,38px)/1.2 Mali,"Noto Sans Thai",sans-serif;margin:0}
+.stk{background:var(--yel);color:#1E1450;border:3px solid #1E1450;border-radius:14px;padding:4px 14px;font:700 15px Mali,sans-serif;transform:rotate(-3deg);box-shadow:3px 3px 0 #0B0720}
+.card{background:var(--panel);border:3px solid var(--line);border-radius:24px;box-shadow:6px 6px 0 #0B0720;padding:18px;margin-bottom:20px}
+.drop{border-style:dashed;transition:border-color .15s,background .15s}
+.drop.over{border-color:var(--yel);background:#2E2270}
+.file{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.name{flex:1;min-width:140px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.name small{display:block;color:var(--mut);font-weight:400;white-space:normal}
+.btn{font:600 15px Prompt,sans-serif;border-radius:12px;border:3px solid #1E1450;background:var(--yel);color:#1E1450;padding:8px 16px;cursor:pointer;box-shadow:3px 3px 0 #0B0720}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #0B0720}
+.btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);box-shadow:none}
+.btn.ghost[aria-pressed=true]{background:var(--pink);color:#fff;border-color:var(--pink)}
+.ctl{display:flex;align-items:center;gap:12px;margin-top:14px}
+.play{width:52px;height:52px;border-radius:50%;padding:0;display:grid;place-items:center;flex:none}
+.play svg{width:26px;height:26px;fill:currentColor}
+.ctl .t{font-size:13px;font-variant-numeric:tabular-nums;color:var(--mut)}
+input[type=range]{accent-color:var(--yel);min-width:0}
+#seek{flex:1}
+.vol{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+.vol input{width:80px}
+
+.mode-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.mode-btn{font:600 15px Prompt,sans-serif;border-radius:14px;border:3px solid var(--line);background:#1A1242;color:var(--mut);padding:9px 16px;cursor:pointer}
+.mode-btn[aria-selected=true]{background:var(--yel);color:#1E1450;border-color:#1E1450;box-shadow:3px 3px 0 #0B0720}
+
+canvas{display:block;width:100%;height:280px;border-radius:16px;background:#100A2A;touch-action:none}
+#cv-free{cursor:crosshair}
+.hint{margin:10px 0 0;font-size:13px;color:var(--mut)}
+.hint b{color:var(--yel);font-weight:600}
+.pts{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.pts span{font-weight:600;margin-right:4px}
+.pt{width:38px;height:38px;border-radius:50%;border:3px solid #1E1450;background:var(--c);color:#1E1450;font:700 15px Prompt,sans-serif;cursor:pointer;box-shadow:2px 2px 0 #0B0720}
+.pt[aria-pressed=true]{outline:3px solid #fff;outline-offset:2px}
+.rd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.rd label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+.rd output{color:var(--yel);font-size:16px;font-variant-numeric:tabular-nums}
+
+.eq{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:14px}
+.band{display:flex;flex-direction:column;align-items:center;gap:6px}
+.band input{writing-mode:vertical-lr;direction:rtl;-webkit-appearance:slider-vertical;appearance:slider-vertical;width:28px;height:170px;margin:0;cursor:pointer}
+.band output{font-size:12px;font-variant-numeric:tabular-nums;color:var(--yel);font-weight:600}
+.band label{font-size:12px;font-weight:600;color:var(--mut)}
+
+.pre{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:18px;padding-top:16px;border-top:2px dashed var(--line)}
+.pre b{margin-right:4px}
+#msg{min-height:22px;margin:10px 0 0;font-size:14px;color:#FF9DB0}
+.hidden{display:none}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media(max-width:640px){.rd{grid-template-columns:1fr}}
+@media(max-width:520px){.band input{width:22px;height:150px}.vol input{width:56px}}
